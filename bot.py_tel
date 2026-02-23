@@ -1,0 +1,30 @@
+import discord
+import os
+from dotenv import load_dotenv
+
+# Cargar token desde .env
+load_dotenv()
+TOKEN = os.getenv(MTQ3NDg5MDI5MDcyMzY4ODU0OQ.GpEQ4G.p1SckysfnNJbuNSGZIoxA6V3GN9CzDs3Tu-I8w)
+
+# Permisos necesarios
+intents = discord.Intents.default()
+intents.message_content = True
+
+client = discord.Client(intents=intents)
+
+@client.event
+async def on_ready():
+    print(f'Bot conectado como {client.user}')
+
+@client.event
+async def on_message(message):
+
+    # Evitar que el bot se responda a sí mismo
+    if message.author.bot:
+        return
+
+    # Si alguien escribe $hola
+    if message.content.lower() == "$hola":
+        await message.channel.send("hola")
+
+client.run(TOKEN)
